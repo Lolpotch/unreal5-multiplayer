@@ -8,12 +8,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0c0f41fc-8ac8-4167-8c26-9da9b95532d8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.PKLMultiplayer.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.PKLMultiplayer.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLGameInstance.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLGameInstance.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLGameInstance.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLGameInstance.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLPlayerController.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLPlayerController.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLPlayerController.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/PKLMultiplayer/PKLPlayerController.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Level1.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Level1.umap" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,7 +22,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="cidr-memory-view://3" root0="FORCE_HIGHLIGHTING" />
+    <setting file="cidr-memory-view://4" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.8/Engine/Plugins/Runtime/GeometryProcessing/Source/GeometryAlgorithms/Private/ThirdParty/GTEngine/Mathematics/GteNURBSSphere.h" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.8/Engine/Source/Editor/Kismet/Public/BlueprintEditor.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.8/Engine/Source/Editor/UnrealEd/Private/EditorWorldExtension.cpp" root0="FORCE_HIGHLIGHTING" />

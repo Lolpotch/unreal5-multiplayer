@@ -45,6 +45,11 @@ void APKLPlayerController::HostLAN()
 			FString::Printf(TEXT("Hosting listen server on %s ..."), *MapName));
 	}
 
+	if (UPKLGameInstance* GI = GetGameInstance<UPKLGameInstance>())
+	{
+		GI->UseLANDriver(true);
+	}
+
 	UGameplayStatics::OpenLevel(World, FName(*MapName), true, TEXT("listen"));
 }
 
@@ -58,6 +63,11 @@ void APKLPlayerController::JoinLAN(const FString& IpAddress)
 			FString::Printf(TEXT("Joining %s ..."), *Address));
 	}
 
+	if (UPKLGameInstance* GI = GetGameInstance<UPKLGameInstance>())
+	{
+		GI->UseLANDriver(true);
+	}
+
 	ClientTravel(Address, TRAVEL_Absolute);
 }
 
@@ -69,8 +79,14 @@ void APKLPlayerController::Host(bool bLAN)
 	}
 }
 
-void APKLPlayerController::Find(bool bLAN)
+void APKLPlayerController::Find(bool bLAN, const FString& IpAddress)
 {
+	if (bLAN && !IpAddress.IsEmpty())
+	{
+		JoinLAN(IpAddress);
+		return;
+	}
+
 	if (UPKLGameInstance* GI = GetGameInstance<UPKLGameInstance>())
 	{
 		GI->FindAndJoinSession(bLAN);

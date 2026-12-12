@@ -37,8 +37,9 @@ public:
 	void Host(bool bLAN = false);
 
 	// Search for a session and join the first found. `bLAN`: 0 = Steam, 1 = LAN.
+	// `Find 1 192.168.1.8` skips the LAN broadcast search and joins that IP directly.
 	UFUNCTION(Exec)
-	void Find(bool bLAN = false);
+	void Find(bool bLAN = false, const FString& IpAddress = TEXT(""));
 
 	// Destroy the current session.
 	UFUNCTION(Exec)

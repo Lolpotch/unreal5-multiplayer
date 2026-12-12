@@ -34,7 +34,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "PKL|Session")
 	void LeaveSession();
 
+	// Pick the game net driver before listening/travelling: LAN = IpNetDriver (plain UDP 7777),
+	// otherwise the configured driver (SteamSockets, P2P only - cannot be reached by IP).
+	void UseLANDriver(bool bLAN);
+
 private:
+	// GameNetDriver class from DefaultEngine.ini, restored when going back to Steam.
+	FName ConfiguredDriverClass;
+
 	IOnlineSessionPtr Sessions;
 	TSharedPtr<FOnlineSessionSearch> SearchSettings;
 

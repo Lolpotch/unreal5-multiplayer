@@ -27,12 +27,36 @@ void UPKLGameInstance::Init()
 	}
 }
 
+void UPKLGameInstance::UseLANDriver(bool bLAN)
+{
+	if (!GEngine)
+	{
+		return;
+	}
+
+	// The engine looks this definition up each time it creates the game net driver
+	// (listen / client travel), so changing it here affects the next host or join.
+	for (FNetDriverDefinition& Def : GEngine->NetDriverDefinitions)
+	{
+		if (Def.DefName == NAME_GameNetDriver)
+		{
+			if (ConfiguredDriverClass.IsNone())
+			{
+				ConfiguredDriverClass = Def.DriverClassName;
+			}
+			Def.DriverClassName = bLAN ? FName(TEXT("/Script/OnlineSubsystemUtils.IpNetDriver")) : ConfiguredDriverClass;
+		}
+	}
+}
+
 void UPKLGameInstance::HostSession(bool bUseLAN)
 {
 	if (!Sessions.IsValid())
 	{
 		return;
 	}
+
+	UseLANDriver(bUseLAN);
 
 	// Drop any stale session left over from a previous run.
 	if (Sessions->GetNamedSession(PKLSessionName))
@@ -76,7 +100,9 @@ void UPKLGameInstance::FindAndJoinSession(bool bUseLAN)
 		return;
 	}
 
-	SearchSettings = MakeShareable(new FOnlineSessionSearch());
+	UseLANDriver(bUseLAN);
+
+	SearchSettings =MakeShareable(new FOnlineSessionSearch());
 	SearchSettings->bIsLanQuery = bUseLAN;
 	SearchSettings->MaxSearchResults = 20;
 	// Match the host: it advertises as a lobby (bUseLobbiesIfAvailable). Steam needs this
